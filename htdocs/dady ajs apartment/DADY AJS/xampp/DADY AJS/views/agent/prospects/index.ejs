@@ -1,0 +1,173 @@
+<!--  Agent Prospects List View -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prospects - DADY AJS Agent Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1>My Prospects</h1>
+                    <a href="/agent/prospects/add" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Add New Prospect
+                    </a>
+                </div>
+                
+                <% if (success) { %>
+                <div class="alert alert-success alert-dismissible fade show">
+                    <%= success %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <!-- Stats Row -->
+                <div class="row mb-4">
+                    <div class="col-md-2">
+                        <div class="stat-card primary">
+                            <h3><%= stats.Total || 0 %></h3>
+                            <p>Total</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card info">
+                            <h3><%= stats.New || 0 %></h3>
+                            <p>New</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card warning">
+                            <h3><%= stats.Visiting || 0 %></h3>
+                            <p>Visiting</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card secondary">
+                            <h3><%= stats.Applied || 0 %></h3>
+                            <p>Applied</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card success">
+                            <h3><%= stats.Approved || 0 %></h3>
+                            <p>Approved</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card success">
+                            <h3><%= stats.MovedIn || 0 %></h3>
+                            <p>Moved In</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prospects Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-table"></i> All Prospects
+                    </div>
+                    <div class="card-body">
+                        <% if (prospects.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Interested Type</th>
+                                        <th>Budget</th>
+                                        <th>Visits</th>
+                                        <th>Status</th>
+                                        <th>Last Contact</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% prospects.forEach(prospect => { %>
+                                    <tr>
+                                        <td><strong><%= prospect.FirstName %> <%= prospect.LastName %></strong></td>
+                                        <td><%= prospect.Email %></td>
+                                        <td><%= prospect.PhoneNumber %></td>
+                                        <td><%= prospect.InterestedApartmentType || 'Any' %></td>
+                                        <td>
+                                            <% if (prospect.Budget) { %>
+                                                $<%= prospect.Budget %>
+                                            <% } else { %>
+                                                <span class="text-muted">-</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info"><%= prospect.TotalVisits || 0 %></span>
+                                        </td>
+                                        <td>
+                                            <% if (prospect.Status === 'New') { %>
+                                                <span class="badge bg-secondary">New</span>
+                                            <% } else if (prospect.Status === 'Contacted') { %>
+                                                <span class="badge bg-primary">Contacted</span>
+                                            <% } else if (prospect.Status === 'Visiting') { %>
+                                                <span class="badge bg-warning text-dark">Visiting</span>
+                                            <% } else if (prospect.Status === 'Applied') { %>
+                                                <span class="badge bg-info">Applied</span>
+                                            <% } else if (prospect.Status === 'Approved') { %>
+                                                <span class="badge bg-success">Approved</span>
+                                            <% } else if (prospect.Status === 'Moved In') { %>
+                                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Moved In</span>
+                                            <% } else { %>
+                                                <span class="badge bg-danger">Rejected</span>
+                                            <% } %>
+                                        </td>
+                                        <td><small><%= new Date(prospect.DateContacted).toLocaleDateString() %></small></td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a href="/agent/prospects/<%= prospect.ProspectID %>" class="btn btn-sm btn-primary">
+                                                    <i class="bi bi-eye"></i> View
+                                                </a>
+                                                <a href="/agent/prospects/<%= prospect.ProspectID %>/edit" class="btn btn-sm btn-secondary">
+                                                    <i class="bi bi-pencil"></i> Edit
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } else { %>
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                            <p class="text-muted mt-3">No prospects found</p>
+                            <a href="/agent/prospects/add" class="btn btn-primary">
+                                <i class="bi bi-person-plus"></i> Add Your First Prospect
+                            </a>
+                        </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

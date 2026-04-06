@@ -1,0 +1,116 @@
+<div class="sidebar">
+    <nav class="nav flex-column">
+        <% if (!user || user.role !== 'agent') { %>
+        <a class="nav-link" href="/dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <% } %>
+        
+        <% if (user && (user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/tenants">
+            <i class="bi bi-people"></i> Tenants
+        </a>
+        <a class="nav-link" href="/apartments">
+            <i class="bi bi-door-closed"></i> Apartments
+        </a>
+        <a class="nav-link" href="/vacancies">
+            <i class="bi bi-images"></i> Vacant Logs
+        </a>
+        <% } %>
+        
+        <% if (user && (user.role === 'tenant' || user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/payments">
+            <i class="bi bi-credit-card"></i> Payments
+        </a>
+        <% } %>
+
+        <% if (user && user.role === 'tenant') { %>
+        <a class="nav-link" href="/payments/make?paymentType=Utility">
+            <i class="bi bi-lightning-charge"></i> Pay Utility Bill
+        </a>
+        <% } else if (user && (user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/payments">
+            <i class="bi bi-lightning-charge"></i> Utility Payments
+        </a>
+        <% } %>
+        
+        <% if (user && (user.role === 'tenant' || user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/complaints">
+            <i class="bi bi-exclamation-circle"></i> Complaints
+        </a>
+        
+        <a class="nav-link" href="/announcements">
+            <i class="bi bi-megaphone"></i> Announcements
+        </a>
+        <% } %>
+
+        <% if (user && user.role === 'agent') { %>
+        <a class="nav-link" href="/agent/notifications">
+            <i class="bi bi-bell"></i> Vacancy Notifications
+        </a>
+        <% } %>
+
+        <% if (user && user.role === 'tenant') { %>
+        <a class="nav-link" href="/emergencies/new/form">
+            <i class="bi bi-exclamation-triangle"></i> Emergency
+        </a>
+        <% } %>
+
+        <% if (user && (user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/emergencies">
+            <i class="bi bi-exclamation-triangle"></i> Emergencies
+        </a>
+        <% } %>
+
+        <% if (user && (user.role === 'tenant' || user.role === 'agent')) { %>
+        <a class="nav-link" href="/vacancies/browse">
+            <i class="bi bi-house-door"></i> Available Vacancies
+        </a>
+        <% } %>
+
+        <% if (user && (user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/emergencies/settings">
+            <i class="bi bi-telephone-forward"></i> Emergency Contacts
+        </a>
+        <% } %>
+        
+        <% if (user && user.role === 'tenant') { %>
+        <a class="nav-link" href="/parking">
+            <i class="bi bi-car-front"></i> Parking
+        </a>
+        <a class="nav-link" href="/visitors">
+            <i class="bi bi-person-vcard"></i> Visitors
+        </a>
+        <a class="nav-link" href="/refunds">
+            <i class="bi bi-arrow-counterclockwise"></i> Refund Request
+        </a>
+        <a class="nav-link" href="/reminders">
+            <i class="bi bi-bell"></i> Reminders
+        </a>
+        <a class="nav-link" href="/messages/contact-admin">
+            <i class="bi bi-chat-dots"></i> Text Admin
+        </a>
+        <% } %>
+        
+        <% if (user && (user.role === 'landlord' || user.role === 'caretaker')) { %>
+        <a class="nav-link" href="/parking">
+            <i class="bi bi-car-front"></i> Parking
+        </a>
+        <a class="nav-link" href="/visitors">
+            <i class="bi bi-person-vcard"></i> Visitors
+        </a>
+        <a class="nav-link" href="/refunds">
+            <i class="bi bi-arrow-counterclockwise"></i> Refund Requests
+        </a>
+        <a class="nav-link" href="/reminders">
+            <i class="bi bi-bell"></i> Reminder Status
+        </a>
+        <a class="nav-link" href="/policies">
+            <i class="bi bi-file-text"></i> Policies
+        </a>
+        <a class="nav-link" href="/messages/admin-inbox">
+            <i class="bi bi-inbox"></i> Tenant Messages
+        </a>
+        <% } %>
+    </nav>
+</div>

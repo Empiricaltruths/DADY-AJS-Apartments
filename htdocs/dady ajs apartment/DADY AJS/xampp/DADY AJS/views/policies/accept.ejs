@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accept Policy - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container policy-container">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h4><i class="bi bi-exclamation-triangle"></i> Important: Policy Acceptance Required</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>Notice:</strong> You must read and accept our house policy before accessing the system.
+                </div>
+
+                <% if (error) { %>
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-circle"></i> <%= error %>
+                </div>
+                <% } %>
+
+                <% if (typeof returnTo !== 'undefined' && returnTo) { %>
+                <div class="alert alert-info">
+                    <i class="bi bi-arrow-repeat"></i> After accepting, you will continue to: <strong><%= returnTo %></strong>
+                </div>
+                <% } %>
+                
+                <h5><%= policy.Title %></h5>
+                <p class="text-muted">Version: <%= policy.Version %> | Uploaded: <%= new Date(policy.UploadDate).toLocaleDateString() %></p>
+                
+                <div class="policy-content">
+                    <%= policy.Description %>
+                </div>
+
+                <div class="alert alert-light border mt-3">
+                    <strong>Terms and Conditions highlights:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li>Apartment rules</li>
+                        <li>Visitor policy</li>
+                        <li>Parking rules</li>
+                        <li>Refund policy</li>
+                    </ul>
+                </div>
+                
+                <form method="POST" action="/policies/accept">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="acceptPolicy" name="acceptPolicy" value="yes" required>
+                        <label class="form-check-label" for="acceptPolicy">
+                            I have read and agree to abide by all house rules and regulations
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-check-circle"></i> Accept Policy
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

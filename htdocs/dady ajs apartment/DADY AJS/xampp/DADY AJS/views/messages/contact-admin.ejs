@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Admin - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+
+            <div class="col-md-10 main-content">
+                <div class="container mt-4">
+                    <h3 class="mb-3"><i class="bi bi-chat-dots"></i> Text Admin</h3>
+
+                    <% if (success) { %>
+                        <div class="alert alert-success" role="alert"><%= success %></div>
+                    <% } %>
+                    <% if (error) { %>
+                        <div class="alert alert-danger" role="alert"><%= error %></div>
+                    <% } %>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <strong>Send Message to Landlord/Caretaker</strong>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST" action="/messages/contact-admin">
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Your Message</label>
+                                    <textarea class="form-control" id="message" name="message" rows="6" maxlength="2000" placeholder="Type your message to admin here..." required></textarea>
+                                    <small class="text-muted">Maximum 2000 characters.</small>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-send"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

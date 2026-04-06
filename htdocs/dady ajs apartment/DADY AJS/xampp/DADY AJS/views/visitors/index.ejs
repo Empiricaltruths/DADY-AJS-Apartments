@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Management - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0"><i class="bi bi-person-vcard"></i> Visitor Management</h3>
+                    <% if (user.role === 'tenant') { %>
+                    <a href="/visitors/register" class="btn btn-primary btn-sm">Register Visitor</a>
+                    <% } %>
+                </div>
+
+                <% if (visitors.length === 0) { %>
+                <div class="card">
+                    <div class="card-body text-muted">No visitor records found.</div>
+                </div>
+                <% } else { %>
+                <div class="card">
+                    <div class="card-body table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Visitor</th>
+                                    <th>Phone</th>
+                                    <th>Visit Date</th>
+                                    <th>Room</th>
+                                    <% if (user.role !== 'tenant') { %><th>Tenant</th><% } %>
+                                    <th>Status</th>
+                                    <% if (user.role !== 'tenant') { %><th>Action</th><% } %>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% visitors.forEach(visitor => { %>
+                                <tr>
+                                    <td><%= visitor.VisitorName %></td>
+                                    <td><%= visitor.PhoneNumber %></td>
+                                    <td><%= new Date(visitor.VisitDate).toLocaleDateString() %></td>
+                                    <td><%= visitor.RoomNumber || 'N/A' %></td>
+                                    <% if (user.role !== 'tenant') { %><td><%= visitor.TenantName %></td><% } %>
+                                    <td><span class="badge bg-<%= visitor.Status === 'Verified' ? 'success' : 'warning' %>"><%= visitor.Status %></span></td>
+                                    <% if (user.role !== 'tenant') { %>
+                                    <td>
+                                        <% if (visitor.Status !== 'Verified') { %>
+                                        <form method="POST" action="/visitors/<%= visitor.VisitorID %>/verify" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-success">Verify</button>
+                                        </form>
+                                        <% } else { %>
+                                        <span class="text-success small">Verified</span>
+                                        <% } %>
+                                    </td>
+                                    <% } %>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

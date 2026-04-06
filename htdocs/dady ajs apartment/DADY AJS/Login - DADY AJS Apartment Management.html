@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- saved from url=(0031)http://192.168.1.196:3002/login -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DADY AJS Apartment Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Login - DADY AJS Apartment Management_files/css2" rel="stylesheet">
+    <link href="./Login - DADY AJS Apartment Management_files/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./Login - DADY AJS Apartment Management_files/bootstrap-icons.css">
+    <link rel="stylesheet" href="./Login - DADY AJS Apartment Management_files/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-glow login-glow-left" aria-hidden="true"></div>
+        <div class="login-glow login-glow-right" aria-hidden="true"></div>
+        <div class="login-card login-card-modern">
+            <div class="login-header">
+                <img src="./Login - DADY AJS Apartment Management_files/dady-ajs-logo.jpeg" alt="DADY AJS Logo" class="login-brand-image">
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to manage apartments, tenants, payments, and alerts.</p>
+            </div>
+            
+            
+            
+            
+            
+            <form method="POST" action="http://192.168.1.196:3002/login">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" class="form-control" id="email" name="email" autocomplete="email" required="">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required="">
+                    </div>
+                </div>
+                
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg login-submit-btn">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                </div>
+                
+                <div class="text-center mb-3">
+                    <a href="http://192.168.1.196:3002/forgot-password" class="text-muted">
+                        <small><i class="bi bi-key"></i> Forgot your password?</small>
+                    </a>
+                </div>
+                
+                <div class="text-center">
+                    <p>Don't have an account? <a href="http://192.168.1.196:3002/register">Register here</a></p>
+                    <p class="mb-0"><a href="http://192.168.1.196:3002/apartment-description">View apartment description first</a></p>
+                </div>
+            </form>
+            
+            <hr>
+            
+            <div class="text-center text-muted login-footer-note">
+                <small>Secure access for residents, managers, and agents.</small>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./Login - DADY AJS Apartment Management_files/bootstrap.bundle.min.js.download"></script>
+
+
+</body></html>

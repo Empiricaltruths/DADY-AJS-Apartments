@@ -1,0 +1,10 @@
+T 20260402 184030 69ceaf7f Connection from 192.168.1.196
+T 20260402 184038 69ceaf7f Connection closed with 192.168.1.196, 8 sec. elapsed.
+T 20260404 055657 69cf8fdc Connection from 192.168.1.196
+T 20260404 055657 69cf8fdc EHLO 192.168.1.196
+E 20260404 055657 69cf8fdc 554 Invalid HELO format
+T 20260404 055657 69cf8fdc Connection closed with 192.168.1.196, 0 sec. elapsed.
+T 20260405 111520 69cf8fdd Connection from 192.168.1.196
+T 20260405 111520 69cf8fdd EHLO 192.168.1.196
+E 20260405 111520 69cf8fdd 554 Invalid HELO format
+T 20260405 111520 69cf8fdd Connection closed with 192.168.1.196, 0 sec. elapsed.

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Vacancies - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1><i class="bi bi-house-door"></i> Available Vacancies</h1>
+                    <span class="badge bg-primary"><%= vacancyLogs.length %> listing(s)</span>
+                </div>
+
+                <% if (success) { %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= success %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+
+                <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+
+                <div class="row">
+                    <% if (!vacancyLogs || vacancyLogs.length === 0) { %>
+                        <div class="col-12">
+                            <div class="alert alert-info">No vacancy listings are available right now.</div>
+                        </div>
+                    <% } %>
+
+                    <% vacancyLogs.forEach(log => { %>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0"><%= log.Title || log.title %></h5>
+                                        <span class="badge bg-success">Apt <%= log.ApartmentNumber %></span>
+                                    </div>
+
+                                    <p class="text-muted mb-2">
+                                        Floor <%= log.FloorNumber %> | <%= log.Bedrooms %> Bed / <%= log.Bathrooms %> Bath
+                                    </p>
+
+                                    <p class="mb-2">
+                                        <strong>Rent:</strong>
+                                        <%= log.Currency === 'GHS' ? '₵' : '$' %><%= log.RentAmount %>/year
+                                    </p>
+
+                                    <% if (log.DateAvailable) { %>
+                                    <p class="mb-2">
+                                        <strong>Available:</strong>
+                                        <%= new Date(log.DateAvailable).toLocaleDateString() %>
+                                    </p>
+                                    <% } %>
+
+                                    <% if (log.Description || log.description) { %>
+                                    <p class="card-text"><%= log.Description || log.description %></p>
+                                    <% } %>
+
+                                    <% if (log.images && log.images.length > 0) { %>
+                                    <div class="row g-2 mt-1">
+                                        <% log.images.forEach(image => { %>
+                                        <div class="col-4">
+                                            <a href="<%= image.path || image %>" target="_blank" rel="noopener noreferrer">
+                                                <img src="<%= image.path || image %>" alt="Vacancy photo" class="img-fluid rounded border" style="height: 110px; width: 100%; object-fit: cover;">
+                                            </a>
+                                        </div>
+                                        <% }) %>
+                                    </div>
+                                    <% } else { %>
+                                    <p class="text-muted small mb-0">No photos uploaded for this listing.</p>
+                                    <% } %>
+
+                                    <% if (user && (user.role === 'tenant' || user.role === 'agent')) { %>
+                                    <form action="/vacancies/<%= log.LogID %>/interested" method="POST" class="mt-3">
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="bi bi-check2-circle"></i>
+                                            <%= user.role === 'agent' ? 'Mark as Interested' : 'I\'m Interested' %>
+                                        </button>
+                                    </form>
+                                    <% } %>
+                                </div>
+                                <div class="card-footer text-muted small">
+                                    Posted by <%= log.PostedByName %> on <%= new Date(log.CreatedAt).toLocaleString() %>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

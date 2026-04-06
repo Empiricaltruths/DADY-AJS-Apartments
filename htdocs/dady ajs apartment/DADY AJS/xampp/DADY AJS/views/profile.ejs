@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <%- include('partials/sidebar') %>
+            
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="content-header">
+                    <h1 class="mb-4">
+                        <i class="bi bi-person-circle"></i> My Profile
+                    </h1>
+                </div>
+
+                <% if (typeof error !== 'undefined' && error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+
+                <div class="row">
+                    <!-- User Information Card -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="bi bi-person-badge"></i> Personal Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-borderless">
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold" style="width: 40%;"><i class="bi bi-person"></i> Name:</td>
+                                            <td><%= user.Name %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-envelope"></i> Email:</td>
+                                            <td><%= user.Email %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-telephone"></i> Phone:</td>
+                                            <td><%= user.PhoneNumber || 'Not provided' %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-shield-check"></i> Role:</td>
+                                            <td>
+                                                <% if (user.Role === 'landlord') { %>
+                                                    <span class="badge bg-danger">Admin / Landlord</span>
+                                                <% } else if (user.Role === 'tenant') { %>
+                                                    <span class="badge bg-info">Tenant</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-secondary"><%= user.Role %></span>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-calendar-check"></i> Joined:</td>
+                                            <td><%= new Date(user.CreatedAt).toLocaleDateString() %></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apartment Details (for tenants only) -->
+                    <% if (user.Role === 'tenant' && tenant) { %>
+                    <div class="col-lg-6 mb-4">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="bi bi-house-door"></i> Apartment Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <% if (tenant.ApartmentID) { %>
+                                <table class="table table-borderless">
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold" style="width: 40%;"><i class="bi bi-door-open"></i> Apartment:</td>
+                                            <td>Unit <%= tenant.ApartmentNumber %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-building"></i> Floor:</td>
+                                            <td>Floor <%= tenant.FloorNumber %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-cash-coin"></i> Rent:</td>
+                                            <td>GH₵ <%= tenant.RentAmount ? tenant.RentAmount.toFixed(2) : 'N/A' %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-calendar3"></i> Move-In Date:</td>
+                                            <td><%= new Date(tenant.MoveInDate).toLocaleDateString() %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold"><i class="bi bi-check-circle"></i> Status:</td>
+                                            <td>
+                                                <% if (tenant.IsActive) { %>
+                                                    <span class="badge bg-success">Active</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-secondary">Inactive</span>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <% } else { %>
+                                <div class="alert alert-info mb-0">
+                                    <i class="bi bi-info-circle"></i> No apartment assigned yet.
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <!-- Admin Info (for landlords) -->
+                    <% if (user.Role === 'landlord') { %>
+                    <div class="col-lg-6 mb-4">
+                        <div class="card shadow-sm border-danger">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0"><i class="bi bi-shield-lock"></i> Admin Access</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-3"><i class="bi bi-star-fill text-warning"></i> You have full administrative privileges.</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Manage all apartments</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Manage all tenants</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> View all payments</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Handle emergencies</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Access emergency settings</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> View tenant messages</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a href="/dashboard" class="btn btn-outline-primary">
+                                        <i class="bi bi-house-door"></i> Dashboard
+                                    </a>
+                                    <% if (user.Role === 'tenant') { %>
+                                    <a href="/payments" class="btn btn-outline-success">
+                                        <i class="bi bi-credit-card"></i> My Payments
+                                    </a>
+                                    <a href="/emergencies/report" class="btn btn-outline-danger">
+                                        <i class="bi bi-exclamation-triangle"></i> Report Emergency
+                                    </a>
+                                    <a href="/messages/contact-admin" class="btn btn-outline-info">
+                                        <i class="bi bi-chat-dots"></i> Contact Admin
+                                    </a>
+                                    <% } %>
+                                    <% if (user.Role === 'landlord') { %>
+                                    <a href="/tenants" class="btn btn-outline-primary">
+                                        <i class="bi bi-people"></i> Manage Tenants
+                                    </a>
+                                    <a href="/apartments" class="btn btn-outline-success">
+                                        <i class="bi bi-building"></i> Manage Apartments
+                                    </a>
+                                    <a href="/emergencies/settings" class="btn btn-outline-danger">
+                                        <i class="bi bi-gear"></i> Emergency Settings
+                                    </a>
+                                    <a href="/messages/admin-inbox" class="btn btn-outline-info">
+                                        <i class="bi bi-inbox"></i> Tenant Messages
+                                    </a>
+                                    <% } %>
+                                    <a href="/logout" class="btn btn-outline-danger">
+                                        <i class="bi bi-box-arrow-right"></i> Logout
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminder System - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0"><i class="bi bi-bell"></i> Reminder System</h3>
+                    <% if (user.role === 'landlord' || user.role === 'caretaker') { %>
+                    <form method="POST" action="/reminders/generate" class="m-0">
+                        <button type="submit" class="btn btn-primary btn-sm">Generate Current Reminders</button>
+                    </form>
+                    <% } %>
+                </div>
+
+                <div class="alert alert-light border">
+                    Reminder levels: 2 Month Reminder (Sent) -> 1 Month Reminder (Active) -> Renewal Alert (Pending)
+                </div>
+
+                <% if (reminders.length === 0) { %>
+                <div class="card"><div class="card-body text-muted">No reminders available yet.</div></div>
+                <% } else { %>
+                <div class="card">
+                    <div class="card-body table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <% if (user.role !== 'tenant') { %><th>Tenant</th><% } %>
+                                    <th>Reminder</th>
+                                    <th>Status</th>
+                                    <th>Expiry Date</th>
+                                    <th>Message</th>
+                                    <th>Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% reminders.forEach(reminder => { %>
+                                <tr>
+                                    <% if (user.role !== 'tenant') { %><td><%= reminder.TenantName %></td><% } %>
+                                    <td><%= reminder.ReminderType %></td>
+                                    <td>
+                                        <span class="badge bg-<%= reminder.ReminderStatus === 'Sent' ? 'info' : reminder.ReminderStatus === 'Active' ? 'warning' : 'danger' %>"><%= reminder.ReminderStatus %></span>
+                                    </td>
+                                    <td><%= new Date(reminder.RentExpiryDate).toLocaleDateString() %></td>
+                                    <td><%= reminder.Message %></td>
+                                    <td><%= new Date(reminder.CreatedAt).toLocaleDateString() %></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

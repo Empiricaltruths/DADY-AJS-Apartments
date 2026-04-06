@@ -1,0 +1,151 @@
+02-Apr-2026 18:05:03.047 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/8.5.96
+02-Apr-2026 18:05:03.064 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 10 2023 14:56:59 UTC
+02-Apr-2026 18:05:03.068 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 8.5.96.0
+02-Apr-2026 18:05:03.072 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 10
+02-Apr-2026 18:05:03.079 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+02-Apr-2026 18:05:03.094 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+02-Apr-2026 18:05:03.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Java\jdk-24
+02-Apr-2026 18:05:03.112 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           24.0.2+12-54
+02-Apr-2026 18:05:03.114 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+02-Apr-2026 18:05:03.117 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:05:03.122 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:05:03.128 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+02-Apr-2026 18:05:03.132 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+02-Apr-2026 18:05:03.134 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+02-Apr-2026 18:05:03.134 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+02-Apr-2026 18:05:03.134 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+02-Apr-2026 18:05:03.138 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\conf\logging.properties
+02-Apr-2026 18:05:03.139 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+02-Apr-2026 18:05:03.147 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+02-Apr-2026 18:05:03.151 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+02-Apr-2026 18:05:03.154 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dignore.endorsed.dirs=
+02-Apr-2026 18:05:03.163 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:05:03.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:05:03.170 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\temp
+02-Apr-2026 18:05:03.179 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Program Files\Java\jdk-24\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin64;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl\Win64;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Users\EMMANUEL\Downloads\jdk-24_windows-x64_bin;E:\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Python313\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Launcher\;C:\msys64\ucrt64\bin;C:\Users\EMMANUEL\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\EMMANUEL\AppData\Local\GitHubDesktop\bin;C:\Users\EMMANUEL\AppData\Roaming\npm;.]
+02-Apr-2026 18:05:03.368 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+02-Apr-2026 18:05:03.589 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 4488 ms
+02-Apr-2026 18:05:04.348 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+02-Apr-2026 18:05:04.371 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/8.5.96]
+02-Apr-2026 18:05:04.470 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\docs]
+02-Apr-2026 18:05:06.466 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\docs] has finished in [1,992] ms
+02-Apr-2026 18:05:06.470 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\examples]
+02-Apr-2026 18:05:10.370 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\examples] has finished in [3,899] ms
+02-Apr-2026 18:05:10.378 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\host-manager]
+02-Apr-2026 18:05:10.721 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\host-manager] has finished in [350] ms
+02-Apr-2026 18:05:10.723 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\manager]
+02-Apr-2026 18:05:11.078 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\manager] has finished in [355] ms
+02-Apr-2026 18:05:11.079 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\ROOT]
+02-Apr-2026 18:05:11.261 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\ROOT] has finished in [182] ms
+02-Apr-2026 18:05:11.269 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+02-Apr-2026 18:05:11.398 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 7798 ms
+02-Apr-2026 18:08:23.114 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/8.5.96
+02-Apr-2026 18:08:23.121 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 10 2023 14:56:59 UTC
+02-Apr-2026 18:08:23.122 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 8.5.96.0
+02-Apr-2026 18:08:23.123 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 10
+02-Apr-2026 18:08:23.123 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+02-Apr-2026 18:08:23.126 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+02-Apr-2026 18:08:23.127 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Java\jdk-24
+02-Apr-2026 18:08:23.128 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           24.0.2+12-54
+02-Apr-2026 18:08:23.130 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+02-Apr-2026 18:08:23.132 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:08:23.133 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:08:23.134 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+02-Apr-2026 18:08:23.140 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+02-Apr-2026 18:08:23.141 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+02-Apr-2026 18:08:23.146 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+02-Apr-2026 18:08:23.147 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+02-Apr-2026 18:08:23.148 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\conf\logging.properties
+02-Apr-2026 18:08:23.149 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+02-Apr-2026 18:08:23.149 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+02-Apr-2026 18:08:23.150 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+02-Apr-2026 18:08:23.151 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dignore.endorsed.dirs=
+02-Apr-2026 18:08:23.154 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:08:23.159 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:08:23.160 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\temp
+02-Apr-2026 18:08:23.161 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Program Files\Java\jdk-24\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin64;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl\Win64;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Users\EMMANUEL\Downloads\jdk-24_windows-x64_bin;E:\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Python313\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Launcher\;C:\msys64\ucrt64\bin;C:\Users\EMMANUEL\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\EMMANUEL\AppData\Local\GitHubDesktop\bin;C:\Users\EMMANUEL\AppData\Roaming\npm;.]
+02-Apr-2026 18:08:23.304 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+02-Apr-2026 18:08:23.393 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1906 ms
+02-Apr-2026 18:08:23.562 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+02-Apr-2026 18:08:23.563 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/8.5.96]
+02-Apr-2026 18:08:23.611 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\docs]
+02-Apr-2026 18:08:24.621 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\docs] has finished in [1,006] ms
+02-Apr-2026 18:08:24.623 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\examples]
+02-Apr-2026 18:08:27.197 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\examples] has finished in [2,573] ms
+02-Apr-2026 18:08:27.199 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\host-manager]
+02-Apr-2026 18:08:27.374 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\host-manager] has finished in [175] ms
+02-Apr-2026 18:08:27.377 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\manager]
+02-Apr-2026 18:08:27.594 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\manager] has finished in [217] ms
+02-Apr-2026 18:08:27.596 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\ROOT]
+02-Apr-2026 18:08:27.733 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\ROOT] has finished in [136] ms
+02-Apr-2026 18:08:27.738 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+02-Apr-2026 18:08:27.819 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 4413 ms
+02-Apr-2026 18:12:55.851 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/8.5.96
+02-Apr-2026 18:12:55.862 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 10 2023 14:56:59 UTC
+02-Apr-2026 18:12:55.863 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 8.5.96.0
+02-Apr-2026 18:12:55.864 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 10
+02-Apr-2026 18:12:55.867 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+02-Apr-2026 18:12:55.867 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+02-Apr-2026 18:12:55.870 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Java\jdk-24
+02-Apr-2026 18:12:55.872 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           24.0.2+12-54
+02-Apr-2026 18:12:55.873 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+02-Apr-2026 18:12:55.873 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:12:55.876 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:12:55.878 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+02-Apr-2026 18:12:55.878 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+02-Apr-2026 18:12:55.882 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+02-Apr-2026 18:12:55.883 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+02-Apr-2026 18:12:55.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+02-Apr-2026 18:12:55.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\conf\logging.properties
+02-Apr-2026 18:12:55.886 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+02-Apr-2026 18:12:55.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+02-Apr-2026 18:12:55.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+02-Apr-2026 18:12:55.890 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dignore.endorsed.dirs=
+02-Apr-2026 18:12:55.892 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:12:55.893 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat
+02-Apr-2026 18:12:55.894 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=c:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\temp
+02-Apr-2026 18:12:55.898 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Program Files\Java\jdk-24\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin64;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl\Win64;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Users\EMMANUEL\Downloads\jdk-24_windows-x64_bin;E:\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Python313\;C:\Users\EMMANUEL\AppData\Local\Programs\Python\Launcher\;C:\msys64\ucrt64\bin;C:\Users\EMMANUEL\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\EMMANUEL\AppData\Local\GitHubDesktop\bin;C:\Users\EMMANUEL\AppData\Roaming\npm;.]
+02-Apr-2026 18:12:56.030 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+02-Apr-2026 18:12:56.073 SEVERE [main] org.apache.catalina.core.StandardService.initInternal Failed to initialize connector [Connector["http-nio-8080"]]
+	org.apache.catalina.LifecycleException: Protocol handler initialization failed
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1075)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.core.StandardService.initInternal(StandardService.java:564)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.core.StandardServer.initInternal(StandardServer.java:854)
+		at org.apache.catalina.util.LifecycleBase.init(LifecycleBase.java:127)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:646)
+		at org.apache.catalina.startup.Catalina.load(Catalina.java:669)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+		at org.apache.catalina.startup.Bootstrap.load(Bootstrap.java:307)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:477)
+	Caused by: java.net.BindException: Address already in use: bind
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:511)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:335)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:297)
+		at java.base/sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:80)
+		at org.apache.tomcat.util.net.NioEndpoint.initServerSocket(NioEndpoint.java:226)
+		at org.apache.tomcat.util.net.NioEndpoint.bind(NioEndpoint.java:202)
+		at org.apache.tomcat.util.net.AbstractEndpoint.bindWithCleanup(AbstractEndpoint.java:1326)
+		at org.apache.tomcat.util.net.AbstractEndpoint.init(AbstractEndpoint.java:1339)
+		at org.apache.tomcat.util.net.AbstractJsseEndpoint.init(AbstractJsseEndpoint.java:231)
+		at org.apache.coyote.AbstractProtocol.init(AbstractProtocol.java:695)
+		at org.apache.coyote.http11.AbstractHttp11Protocol.init(AbstractHttp11Protocol.java:76)
+		at org.apache.catalina.connector.Connector.initInternal(Connector.java:1073)
+		... 11 more
+02-Apr-2026 18:12:56.079 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1628 ms
+02-Apr-2026 18:12:56.268 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+02-Apr-2026 18:12:56.271 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/8.5.96]
+02-Apr-2026 18:12:56.333 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\docs]
+02-Apr-2026 18:12:57.597 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\docs] has finished in [1,261] ms
+02-Apr-2026 18:12:57.599 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\examples]
+02-Apr-2026 18:13:00.208 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\examples] has finished in [2,610] ms
+02-Apr-2026 18:13:00.209 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\host-manager]
+02-Apr-2026 18:13:00.378 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\host-manager] has finished in [168] ms
+02-Apr-2026 18:13:00.379 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\manager]
+02-Apr-2026 18:13:00.578 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\manager] has finished in [198] ms
+02-Apr-2026 18:13:00.579 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\ROOT]
+02-Apr-2026 18:13:00.740 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\EMMANUEL\Desktop\XAMPPAJS\tomcat\webapps\ROOT] has finished in [161] ms
+02-Apr-2026 18:13:00.762 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 4679 ms

@@ -1,0 +1,47 @@
+{
+  "name": "dady-ajs-apartment-management",
+  "version": "1.0.0",
+  "description": "House/Apartment Management System",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "start:lan": "set HOST=0.0.0.0&& node app.js",
+    "share": "lt --port 3002 --local-host 127.0.0.1",
+    "test": "node --test tests/auth.middleware.test.js tests/auth.routes.test.js"
+  },
+  "keywords": [
+    "apartment",
+    "management",
+    "rental",
+    "property"
+  ],
+  "author": "DADY AJS",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "compression": "^1.8.1",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.3.1",
+    "express-session": "^1.17.3",
+    "helmet": "^8.1.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.6.0",
+    "nodemailer": "^8.0.4",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.12.0",
+    "localtunnel": "^2.0.2",
+    "nodemon": "^3.0.1",
+    "supertest": "^7.2.2"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "type": "commonjs"
+}

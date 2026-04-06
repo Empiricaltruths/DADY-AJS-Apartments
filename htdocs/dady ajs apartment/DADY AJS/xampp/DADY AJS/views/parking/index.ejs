@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1><i class="bi bi-car-front"></i> Parking Management</h1>
+                    <% if (user && user.role === 'tenant') { %>
+                    <a href="/parking/register" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Register Car
+                    </a>
+                    <% } %>
+                </div>
+                
+                <% if (success) { %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= success %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>Available Parking Slots: <span class="badge bg-success"><%= availableSlots %></span></h5>
+                        <p class="text-muted">Note: Only one car per tenant is allowed</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <% if (user.role !== 'tenant') { %><th>Tenant</th><th>Apartment</th><% } %>
+                                        <th>Car Plate Number</th>
+                                        <th>Slot Number</th>
+                                        <th>Registered Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (parkingRecords.length > 0) { %>
+                                    <% parkingRecords.forEach(parking => { %>
+                                    <tr>
+                                        <% if (user.role !== 'tenant') { %>
+                                        <td><%= parking.TenantName %></td>
+                                        <td><%= parking.ApartmentNumber || 'N/A' %></td>
+                                        <% } %>
+                                        <td><strong><%= parking.CarPlateNumber %></strong></td>
+                                        <td><%= parking.SlotNumber %></td>
+                                        <td><%= new Date(parking.RegisteredDate).toLocaleDateString() %></td>
+                                        <td>
+                                            <form method="POST" action="/parking/remove/<%= parking.ParkingID %>" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-danger btn-delete">
+                                                    <i class="bi bi-trash"></i> Remove
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                    <% } else { %>
+                                    <tr>
+                                        <td colspan="6" class="text-center">No parking records found</td>
+                                    </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

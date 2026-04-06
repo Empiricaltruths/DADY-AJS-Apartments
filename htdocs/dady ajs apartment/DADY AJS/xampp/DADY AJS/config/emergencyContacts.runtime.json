@@ -1,0 +1,65 @@
+{
+  "servicesByCategory": {
+    "Fire": [
+      {
+        "name": "🚒 Fire Service",
+        "phone": "192",
+        "color": "danger"
+      }
+    ],
+    "Water Leakage": [
+      {
+        "name": "🛠️ Plumber Contact",
+        "phone": "0532457360",
+        "color": "info"
+      },
+      {
+        "name": "👷 Caretaker Contact",
+        "phone": "0557106478",
+        "color": "secondary"
+      }
+    ],
+    "Electrical Fault": [
+      {
+        "name": "⚡ Utilities Company",
+        "phone": "1-800-752-6633",
+        "color": "warning"
+      },
+      {
+        "name": "👷 Caretaker Contact",
+        "phone": "0557106478",
+        "color": "secondary"
+      }
+    ],
+    "Security Issue": [
+      {
+        "name": "🚔 Police",
+        "phone": "191",
+        "color": "dark"
+      },
+      {
+        "name": "👷 Caretaker Contact",
+        "phone": "0557106478",
+        "color": "secondary"
+      }
+    ],
+    "Medical Emergency": [
+      {
+        "name": "🚑 Ambulance/Emergency",
+        "phone": "193",
+        "color": "danger"
+      },
+      {
+        "name": "👷 Caretaker Contact",
+        "phone": "0557106478",
+        "color": "secondary"
+      }
+    ]
+  },
+  "futureRequirements": {
+    "notes": "Add future contact numbers, categories, escalation rules, and integrations here.",
+    "customContacts": [],
+    "escalationRules": [],
+    "integrationEndpoints": []
+  }
+}

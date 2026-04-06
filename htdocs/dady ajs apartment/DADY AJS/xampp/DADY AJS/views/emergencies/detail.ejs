@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Details - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="mb-0">
+                                <i class="fas fa-exclamation-triangle"></i> Emergency Details
+                            </h4>
+                        </div>
+                        <div class="col-auto">
+                            <% if (emergency.Priority === 'High') { %>
+                                <span class="badge bg-danger">🔴 HIGH PRIORITY</span>
+                            <% } else if (emergency.Priority === 'Medium') { %>
+                                <span class="badge bg-warning text-dark">🟡 MEDIUM</span>
+                            <% } else { %>
+                                <span class="badge bg-success">🟢 LOW</span>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Status Alert -->
+                    <% if (emergency.Status === 'Pending') { %>
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-clock"></i> <strong>Status:</strong> Pending - Awaiting response
+                        </div>
+                    <% } else if (emergency.Status === 'In Progress') { %>
+                        <div class="alert alert-warning" role="alert">
+                            <i class="fas fa-spinner fa-spin"></i> <strong>Status:</strong> In Progress - Being handled
+                        </div>
+                    <% } else { %>
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-check-circle"></i> <strong>Status:</strong> Resolved
+                        </div>
+                    <% } %>
+
+                    <!-- Emergency Details Grid -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Apartment Number</strong></label>
+                                <p><%= emergency.ApartmentNumber %></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Tenant Name</strong></label>
+                                <p><%= emergency.TenantName %></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Tenant Phone</strong></label>
+                                <p><%= emergency.TenantPhone %></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Emergency Category</strong></label>
+                                <p>
+                                    <% if (emergency.Category === 'Fire') { %>
+                                        <span class="badge bg-danger">🔥 <%= emergency.Category %></span>
+                                    <% } else if (emergency.Category === 'Electrical Fault') { %>
+                                        <span class="badge bg-warning">⚡ <%= emergency.Category %></span>
+                                    <% } else if (emergency.Category === 'Water Leakage') { %>
+                                        <span class="badge bg-info">💧 <%= emergency.Category %></span>
+                                    <% } else if (emergency.Category === 'Security Issue') { %>
+                                        <span class="badge bg-secondary">🔒 <%= emergency.Category %></span>
+                                    <% } else if (emergency.Category === 'Medical Emergency') { %>
+                                        <span class="badge bg-danger">🚑 <%= emergency.Category %></span>
+                                    <% } %>
+                                </p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Reported Date</strong></label>
+                                <p><%= new Date(emergency.ReportedDate).toLocaleString() %></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Emergency Description -->
+                    <div class="mb-4">
+                        <label class="form-label"><strong>Description</strong></label>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <p><%= emergency.Description %></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image (if exists) -->
+                    <% if (emergency.ImagePath) { %>
+                        <div class="mb-4">
+                            <label class="form-label"><strong>Evidence Photo</strong></label>
+                            <div>
+                                <img src="<%= emergency.ImagePath %>" style="max-width: 100%; max-height: 400px;" class="rounded border">
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <hr>
+
+                    <!-- Emergency Service Links -->
+                    <% const links = emergencyContactConfig.getServicesForCategory(emergency.Category); %>
+
+                    <% if (links.length > 0) { %>
+                        <div class="card mb-4">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-phone"></i> Quick Emergency Services
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted mb-3"><i class="fas fa-info-circle"></i> Quick dial numbers for this type of emergency:</p>
+                                <div class="row">
+                                    <% links.forEach(link => { %>
+                                        <div class="col-md-6 mb-2">
+                                            <a href="tel:<%= link.phone %>" class="btn btn-<%= link.color %> btn-lg w-100" style="white-space: normal;">
+                                                <div><%= link.name %></div>
+                                                <strong><%= link.phone %></strong>
+                                            </a>
+                                        </div>
+                                    <% }) %>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <% if (emergencyContactConfig.futureRequirements && emergencyContactConfig.futureRequirements.notes) { %>
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0"><i class="fas fa-lightbulb"></i> Future Requirements Space</h6>
+                            </div>
+                            <div class="card-body">
+                                <small class="text-muted"><%= emergencyContactConfig.futureRequirements.notes %></small>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <hr>
+                    <% if (emergency.Status === 'Resolved' && emergency.Response) { %>
+                        <div class="mb-4">
+                            <label class="form-label"><strong>Resolution/Response</strong></label>
+                            <div class="alert alert-success">
+                                <p><%= emergency.Response %></p>
+                                <small class="text-muted">
+                                    Resolved by: <%= emergency.ResolvedByName %><br>
+                                    Resolved date: <%= new Date(emergency.ResolvedDate).toLocaleString() %>
+                                </small>
+                            </div>
+                        </div>
+                    <% } else if (user && (user.role === 'landlord' || user.role === 'caretaker') && emergency.Status !== 'Resolved') { %>
+                        <div class="mb-4">
+                            <label class="form-label"><strong>Add Response/Resolution</strong></label>
+                            <form id="responseForm">
+                                <textarea class="form-control" id="responseText" rows="4" 
+                                    placeholder="Describe the actions taken to resolve this emergency..." required></textarea>
+                                <button type="submit" class="btn btn-success mt-2">
+                                    <i class="fas fa-check"></i> Resolve Emergency
+                                </button>
+                            </form>
+                        </div>
+
+                        <hr>
+
+                        <!-- Status Update -->
+                        <div class="mb-4">
+                            <label class="form-label"><strong>Update Status</strong></label>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-danger status-btn" data-status="Pending">
+                                    ● Pending
+                                </button>
+                                <button type="button" class="btn btn-outline-warning status-btn" data-status="In Progress">
+                                    ● In Progress
+                                </button>
+                                <button type="button" class="btn btn-outline-success status-btn" data-status="Resolved">
+                                    ✓ Resolve
+                                </button>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <!-- Back Button -->
+                    <div class="mt-4">
+                        <% if (user && (user.role === 'landlord' || user.role === 'caretaker')) { %>
+                            <a href="/emergencies" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to All Emergencies
+                            </a>
+                        <% } else { %>
+                            <a href="/dashboard" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Dashboard
+                            </a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Play alarm for critical emergencies
+<% if (emergency.Category === 'Fire' || (emergency.Category === 'Medical Emergency' && emergency.Priority === 'High')) { %>
+    window.addEventListener('load', function() {
+        playAlarmSound();
+    });
+    
+    function playAlarmSound() {
+        // Create Web Audio API context
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        // Alarm frequency (high pitch for fire)
+        oscillator.frequency.value = 1000;
+        
+        // Create pulsing effect
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        for (let i = 0; i < 3; i++) {
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime + i * 0.5);
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime + i * 0.5 + 0.25);
+        }
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 1.5);
+    }
+<% } %>
+
+// Status change handler
+document.querySelectorAll('.status-btn').forEach(btn => {
+    btn.addEventListener('click', async function() {
+        const status = this.dataset.status;
+        try {
+            const response = await fetch('/emergencies/<%= emergency.EmergencyID %>/status', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: status })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+                alert('Status updated successfully');
+                location.reload();
+            } else {
+                alert('Error updating status: ' + result.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error updating status');
+        }
+    });
+});
+
+// Response form handler
+document.getElementById('responseForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const response = document.getElementById('responseText').value;
+    
+    try {
+        const res = await fetch('/emergencies/<%= emergency.EmergencyID %>/response', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ response: response })
+        });
+        
+        const result = await res.json();
+        if (result.success) {
+            alert('Response added and emergency resolved');
+            location.reload();
+        } else {
+            alert('Error adding response: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error adding response');
+    }
+});
+</script>
+
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

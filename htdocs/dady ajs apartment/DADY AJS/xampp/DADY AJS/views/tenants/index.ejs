@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenants - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1><i class="bi bi-people"></i> Tenants Management</h1>
+                    <a href="/tenants/add" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Add New Tenant
+                    </a>
+                </div>
+                
+                <% if (success) { %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= success %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search tenants...">
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="tenantsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>ID Number</th>
+                                        <th>Phone</th>
+                                        <th>Apartment</th>
+                                        <th>Rent Status</th>
+                                        <th>Move In Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (tenants.length > 0) { %>
+                                    <% tenants.forEach(tenant => { %>
+                                    <tr>
+                                        <td><%= tenant.Name %></td>
+                                        <td><%= tenant.Email %></td>
+                                        <td><%= tenant.IDNumber || 'N/A' %></td>
+                                        <td><%= tenant.PhoneNumber || 'N/A' %></td>
+                                        <td><%= tenant.ApartmentNumber || 'Not Assigned' %></td>
+                                        <td>
+                                            <span class="badge status-<%= tenant.RentStatus ? tenant.RentStatus.toLowerCase() : 'pending' %>">
+                                                <%= tenant.RentStatus || 'Pending' %>
+                                            </span>
+                                        </td>
+                                        <td><%= tenant.MoveInDate ? new Date(tenant.MoveInDate).toLocaleDateString() : 'N/A' %></td>
+                                        <td>
+                                            <a href="/tenants/profile/<%= tenant.TenantID %>" class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <form method="POST" action="/tenants/<%= tenant.TenantID %>/moveout" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-danger btn-delete">
+                                                    <i class="bi bi-box-arrow-right"></i> Move Out
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                    <% } else { %>
+                                    <tr>
+                                        <td colspan="8" class="text-center">No tenants found</td>
+                                    </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        searchTable('searchInput', 'tenantsTable');
+    </script>
+</body>
+</html>

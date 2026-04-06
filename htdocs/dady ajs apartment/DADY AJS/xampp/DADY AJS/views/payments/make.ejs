@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Payment - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <h1 class="mb-4"><i class="bi bi-credit-card"></i> Make Payment</h1>
+                
+                <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+
+                <% if (annualRentCoverage && annualRentCoverage.isCovered) { %>
+                <div class="alert alert-warning" role="alert">
+                    <i class="bi bi-shield-check"></i>
+                    This apartment's annual rent is already paid until
+                    <strong><%= new Date(annualRentCoverage.paidUntil).toLocaleDateString('en-GB') %></strong>.
+                    Do not pay annual rent again until this date.
+                </div>
+                <% } %>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST" action="/payments/make">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="paymentType" class="form-label">Payment Type *</label>
+                                    <select class="form-select" id="paymentType" name="paymentType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Annual Rent" <%= preferredPaymentType === 'Annual Rent' ? 'selected' : '' %>>Annual Rent</option>
+                                        <option value="Utility" <%= preferredPaymentType === 'Utility' ? 'selected' : '' %>>Utility Bill</option>
+                                        <option value="Deposit" <%= preferredPaymentType === 'Deposit' ? 'selected' : '' %>>Deposit</option>
+                                        <option value="Other" <%= preferredPaymentType === 'Other' ? 'selected' : '' %>>Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="amount" class="form-label">Amount (₵) *</label>
+                                    <input type="number" class="form-control" id="amount" name="amount" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="payerPhone" class="form-label">Payer Phone Number</label>
+                                    <input type="tel" class="form-control" id="payerPhone" name="payerPhone" placeholder="e.g. 0557106478">
+                                    <small class="text-muted">Used for payment traceability and receipt records.</small>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3" id="utilityMonthWrapper" style="display: none;">
+                                    <label for="utilityBillingMonth" class="form-label">Utility Billing Month *</label>
+                                    <input type="month" class="form-control" id="utilityBillingMonth" name="utilityBillingMonth">
+                                    <small class="text-muted">Select the month this utility bill belongs to.</small>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="paymentMethod" class="form-label">Payment Method *</label>
+                                    <select class="form-select" id="paymentMethod" name="paymentMethod" required>
+                                        <option value="">Select Method</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Bank Transfer">Bank Transfer</option>
+                                        <option value="Card">Card</option>
+                                        <option value="Electronic Money">Electronic Money</option>
+                                        <option value="MTN Mobile Money">MTN Mobile Money</option>
+                                        <option value="Telecel Cash">Telecel Cash</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="referenceNumber" class="form-label">Reference Number</label>
+                                    <input type="text" class="form-control" id="referenceNumber" name="referenceNumber">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3" id="eMoneyProviderWrapper" style="display: none;">
+                                    <label for="eMoneyProvider" class="form-label">Electronic Money Provider *</label>
+                                    <select class="form-select" id="eMoneyProvider" name="eMoneyProvider">
+                                        <option value="">Select provider</option>
+                                        <option value="MTN Mobile Money">MTN Mobile Money</option>
+                                        <option value="Telecel Cash">Telecel Cash</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3" id="eMoneyPayToWrapper" style="display: none;">
+                                    <label for="eMoneyPayTo" class="form-label">Send Electronic Money To *</label>
+                                    <input type="text" class="form-control" id="eMoneyPayTo" value="<%= eMoneyPayTo %>" readonly>
+                                    <small class="text-muted">Use this number as the recipient for your MoMo/Telecel transfer.</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> Your payment will be pending until approved by management.
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <a href="/payments" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Submit Payment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const paymentMethodSelect = document.getElementById('paymentMethod');
+        const paymentTypeSelect = document.getElementById('paymentType');
+        const submitButton = document.querySelector('button[type="submit"]');
+        const eMoneyProviderWrapper = document.getElementById('eMoneyProviderWrapper');
+        const eMoneyProviderSelect = document.getElementById('eMoneyProvider');
+        const eMoneyPayToWrapper = document.getElementById('eMoneyPayToWrapper');
+        const referenceInput = document.getElementById('referenceNumber');
+        const utilityMonthWrapper = document.getElementById('utilityMonthWrapper');
+        const utilityMonthInput = document.getElementById('utilityBillingMonth');
+        const annualRentAlreadyCovered = <%= annualRentCoverage && annualRentCoverage.isCovered ? 'true' : 'false' %>;
+
+        function toggleElectronicMoneyFields() {
+            const selectedMethod = paymentMethodSelect.value;
+            const isElectronicMoney = ['Electronic Money', 'MTN Mobile Money', 'Telecel Cash'].includes(selectedMethod);
+            eMoneyProviderWrapper.style.display = isElectronicMoney ? '' : 'none';
+            eMoneyPayToWrapper.style.display = isElectronicMoney ? '' : 'none';
+            eMoneyProviderSelect.required = selectedMethod === 'Electronic Money';
+
+            if (isElectronicMoney) {
+                referenceInput.required = true;
+                referenceInput.placeholder = 'Enter MoMo/Telecel transaction reference';
+
+                if (selectedMethod === 'MTN Mobile Money' || selectedMethod === 'Telecel Cash') {
+                    eMoneyProviderSelect.value = selectedMethod;
+                    eMoneyProviderSelect.disabled = true;
+                } else {
+                    eMoneyProviderSelect.disabled = false;
+                }
+            } else {
+                referenceInput.required = false;
+                referenceInput.placeholder = '';
+                eMoneyProviderSelect.disabled = false;
+                eMoneyProviderSelect.value = '';
+            }
+        }
+
+        function toggleUtilityFields() {
+            const isUtility = paymentTypeSelect.value === 'Utility';
+            utilityMonthWrapper.style.display = isUtility ? '' : 'none';
+            utilityMonthInput.required = isUtility;
+
+            const blockAnnualRent = annualRentAlreadyCovered && paymentTypeSelect.value === 'Annual Rent';
+            if (submitButton) {
+                submitButton.disabled = blockAnnualRent;
+                if (blockAnnualRent) {
+                    submitButton.title = 'Annual rent is already covered for this apartment';
+                } else {
+                    submitButton.title = '';
+                }
+            }
+        }
+
+        paymentMethodSelect.addEventListener('change', toggleElectronicMoneyFields);
+        paymentTypeSelect.addEventListener('change', toggleUtilityFields);
+        toggleElectronicMoneyFields();
+        toggleUtilityFields();
+    </script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

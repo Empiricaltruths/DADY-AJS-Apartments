@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DADY AJS Dashboard UI Mockup</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #1d2a3a;
+      --muted: #6d7b8b;
+      --line: #d9e1ea;
+      --brand: #0f7b6c;
+      --brand-dark: #0a5f53;
+      --warn: #c99216;
+      --danger: #b5374f;
+      --ok: #1f8f47;
+      --shadow: 0 10px 25px rgba(18, 40, 74, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(15, 123, 108, 0.15), transparent 38%),
+        radial-gradient(circle at 100% 100%, rgba(44, 106, 255, 0.12), transparent 30%),
+        var(--bg);
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+
+    .sidebar {
+      background: #0f1724;
+      color: #e9eef7;
+      padding: 28px 18px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .nav a {
+      display: block;
+      text-decoration: none;
+      color: #c8d3e2;
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .main {
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: 1.6rem;
+      margin: 0;
+    }
+
+    .user {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 6px 0 2px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .table th,
+    .table td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid #edf1f6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .ok { background: var(--ok); }
+    .warn { background: var(--warn); }
+    .danger { background: var(--danger); }
+    .brand { background: var(--brand); }
+
+    .vacancy-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .vacancy-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mini {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 1080px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: 14px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">DADY AJS Management</div>
+      <nav class="nav">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#">Tenants</a>
+        <a href="#">Apartments</a>
+        <a href="#">Vacant Logs</a>
+        <a href="#">Payments</a>
+        <a href="#">Complaints</a>
+        <a href="#">Emergencies</a>
+        <a href="#">Messages</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1 class="title">System Dashboard</h1>
+        <div class="user">Role: Landlord | Last Sync: 10 Mar 2026, 20:15</div>
+      </div>
+
+      <section class="stats">
+        <article class="card">
+          <div class="label">Total Apartments</div>
+          <div class="metric">128</div>
+          <span class="badge brand">Portfolio</span>
+        </article>
+        <article class="card">
+          <div class="label">Occupied</div>
+          <div class="metric">102</div>
+          <span class="badge ok">79.7%</span>
+        </article>
+        <article class="card">
+          <div class="label">Vacant</div>
+          <div class="metric">18</div>
+          <span class="badge warn">Needs Action</span>
+        </article>
+        <article class="card">
+          <div class="label">Pending Payments</div>
+          <div class="metric">24</div>
+          <span class="badge danger">Follow-up</span>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2 class="section-title">Recent Payments (Monthly Utility Tracking)</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tenant</th>
+                <th>Type</th>
+                <th>Billing Month</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Samuel K.</td>
+                <td>Utility</td>
+                <td>Mar 2026</td>
+                <td>$85.00</td>
+                <td><span class="badge warn">Pending</span></td>
+              </tr>
+              <tr>
+                <td>Grace A.</td>
+                <td>Annual Rent</td>
+                <td>-</td>
+                <td>$1,200.00</td>
+                <td><span class="badge ok">Approved</span></td>
+              </tr>
+              <tr>
+                <td>Daniel O.</td>
+                <td>Utility</td>
+                <td>Feb 2026</td>
+                <td>$73.50</td>
+                <td><span class="badge ok">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <h2 class="section-title">Open Vacancies</h2>
+          <div class="vacancy-list">
+            <div class="vacancy-item">
+              <strong>Apt B-204</strong>
+              <div class="mini"><span>2 Bed / 1 Bath</span><span>Open</span></div>
+              <div class="mini"><span>Rent:</span><span>$450 / month</span></div>
+            </div>
+            <div class="vacancy-item">
+              <strong>Apt C-109</strong>
+              <div class="mini"><span>Single</span><span>Open</span></div>
+              <div class="mini"><span>Rent:</span><span>$280 / month</span></div>
+            </div>
+            <div class="vacancy-item">
+              <strong>Apt A-303</strong>
+              <div class="mini"><span>Fully Furnished</span><span>Open</span></div>
+              <div class="mini"><span>Rent:</span><span>$620 / month</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

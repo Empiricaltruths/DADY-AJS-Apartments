@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1><i class="bi bi-file-text"></i> House Policy</h1>
+                    <div>
+                        <% if (user && user.role === 'landlord') { %>
+                        <a href="/policies/create" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Create New Policy
+                        </a>
+                        <a href="/policies/acceptance-status" class="btn btn-info">
+                            <i class="bi bi-check-all"></i> Acceptance Status
+                        </a>
+                        <% } %>
+                    </div>
+                </div>
+                
+                <% if (success) { %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= success %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <% if (policy) { %>
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5><%= policy.Title %></h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">
+                            <strong>Version:</strong> <%= policy.Version %> | 
+                            <strong>Uploaded:</strong> <%= new Date(policy.UploadDate).toLocaleDateString() %>
+                        </p>
+                        <hr>
+                        <div style="white-space: pre-wrap;"><%= policy.Description %></div>
+                    </div>
+                </div>
+                <% } else { %>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> No active policy found.
+                </div>
+                <% } %>
+                
+                <% if (allPolicies && allPolicies.length > 1) { %>
+                <h3>Policy History</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Version</th>
+                                        <th>Title</th>
+                                        <th>Upload Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% allPolicies.forEach(p => { %>
+                                    <tr>
+                                        <td><%= p.Version %></td>
+                                        <td><%= p.Title %></td>
+                                        <td><%= new Date(p.UploadDate).toLocaleDateString() %></td>
+                                        <td>
+                                            <span class="badge <%= p.IsActive ? 'bg-success' : 'bg-secondary' %>">
+                                                <%= p.IsActive ? 'Active' : 'Archived' %>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

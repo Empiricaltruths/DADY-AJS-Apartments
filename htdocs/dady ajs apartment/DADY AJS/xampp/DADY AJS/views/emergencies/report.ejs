@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Emergency - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+<div class="container emergency-report-shell mt-4">
+    <div class="row">
+        <div class="col-lg-8 col-xl-7 mx-auto">
+            <% const fireContacts = emergencyContactConfig.getServicesForCategory('Fire'); %>
+            <% const waterContacts = emergencyContactConfig.getServicesForCategory('Water Leakage'); %>
+            <% const medicalContacts = emergencyContactConfig.getServicesForCategory('Medical Emergency'); %>
+
+            <div class="card shadow emergency-report-card">
+                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-start gap-3 flex-wrap">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Report an Emergency
+                        </h5>
+                        <small class="opacity-75">Fast report form for urgent issues in your apartment.</small>
+                    </div>
+
+                    <div class="dropdown ms-auto">
+                        <button class="btn btn-light btn-sm dropdown-toggle emergency-quick-call-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-telephone-fill"></i> Quick Call
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end emergency-quick-call-menu p-3">
+                            <% if (fireContacts.length > 0) { %>
+                                <div class="mb-3">
+                                    <div class="small text-uppercase text-muted fw-semibold mb-2">Fire</div>
+                                    <% fireContacts.forEach(contact => { %>
+                                        <a href="tel:<%= contact.phone %>" class="dropdown-item emergency-quick-call-item">
+                                            <span><%= contact.name %></span>
+                                            <strong><%= contact.phone %></strong>
+                                        </a>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <% if (waterContacts.length > 0) { %>
+                                <div class="mb-3">
+                                    <div class="small text-uppercase text-muted fw-semibold mb-2">Water Leakage</div>
+                                    <% waterContacts.forEach(contact => { %>
+                                        <a href="tel:<%= contact.phone %>" class="dropdown-item emergency-quick-call-item">
+                                            <span><%= contact.name %></span>
+                                            <strong><%= contact.phone %></strong>
+                                        </a>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <% if (medicalContacts.length > 0) { %>
+                                <div>
+                                    <div class="small text-uppercase text-muted fw-semibold mb-2">Medical</div>
+                                    <% medicalContacts.forEach(contact => { %>
+                                        <a href="tel:<%= contact.phone %>" class="dropdown-item emergency-quick-call-item">
+                                            <span><%= contact.name %></span>
+                                            <strong><%= contact.phone %></strong>
+                                        </a>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="successMessage" class="alert alert-success d-none" role="alert">
+                        <i class="bi bi-check-circle-fill"></i> <strong>Emergency reported successfully!</strong>
+                        <br><small>✅ Immediate alert has been sent to landlord/caretaker</small>
+                        <br><small id="alertLevel"></small>
+                    </div>
+
+                    <div class="small text-muted emergency-compact-note mb-2">
+                        <i class="bi bi-info-circle-fill"></i>
+                        Immediate alert is sent after submit. Use Quick Call now for life-threatening situations.
+                    </div>
+
+                    <form id="emergencyForm" enctype="multipart/form-data">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="category" class="form-label">
+                                    <strong>Emergency Category <span class="text-danger">*</span></strong>
+                                </label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="">-- Select Emergency Type --</option>
+                                    <option value="Fire">🔥 Fire</option>
+                                    <option value="Electrical Fault">⚡ Electrical Fault</option>
+                                    <option value="Water Leakage">💧 Water Leakage</option>
+                                    <option value="Security Issue">🔒 Security Issue</option>
+                                    <option value="Medical Emergency">🚑 Medical Emergency</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="priority" class="form-label">
+                                    <strong>Priority Level <span class="text-danger">*</span></strong>
+                                </label>
+                                <select class="form-select" id="priority" name="priority" required>
+                                    <option value="">-- Select Priority --</option>
+                                    <option value="High">🔴 High - Urgent action needed</option>
+                                    <option value="Medium">🟡 Medium - Soon assistance needed</option>
+                                    <option value="Low">🟢 Low - Can be scheduled</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="description" class="form-label">
+                                <strong>Describe the Emergency <span class="text-danger">*</span></strong>
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="3" 
+                                placeholder="Please provide detailed information about the emergency..." required></textarea>
+                            <small class="form-text text-muted">Be as specific as possible - location, severity, what needs immediate help, etc.</small>
+                        </div>
+
+                        <details class="mb-3 emergency-optional-media">
+                            <summary><i class="bi bi-paperclip"></i> Attach photo (optional)</summary>
+                            <div class="card border-0 bg-light mt-2 emergency-upload-panel">
+                                <div class="card-body py-2">
+                                    <div class="row align-items-center g-2">
+                                        <div class="col-md-7">
+                                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                                            <small class="form-text text-muted">Optional, max 5MB.</small>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div id="imagePreview" class="emergency-image-preview"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="small text-muted mb-3">
+                            <strong>Tip:</strong> Include apartment area, what is happening now, and whether anyone is at risk.
+                            <% if (emergencyContactConfig.futureRequirements && emergencyContactConfig.futureRequirements.notes) { %>
+                                <span class="d-block mt-1"><strong>Notes:</strong> <%= emergencyContactConfig.futureRequirements.notes %></span>
+                            <% } %>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mt-1">
+                            <button type="submit" class="btn btn-danger emergency-submit-btn">
+                                <i class="bi bi-send-fill"></i> Submit Emergency Report
+                            </button>
+                            <a href="/dashboard" class="btn btn-secondary emergency-submit-btn">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Image preview
+document.getElementById('image').addEventListener('change', function(e) {
+    const preview = document.getElementById('imagePreview');
+    preview.innerHTML = '';
+    
+    if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.innerHTML = `<img src="${e.target.result}" alt="Emergency evidence preview" class="img-fluid rounded border emergency-preview-image">`;
+        };
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+
+// Form submission
+document.getElementById('emergencyForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch('/emergencies', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            document.getElementById('successMessage').classList.remove('d-none');
+            document.getElementById('emergencyForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 3000);
+        } else {
+            alert('Error: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error submitting emergency report');
+    }
+});
+</script>
+
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

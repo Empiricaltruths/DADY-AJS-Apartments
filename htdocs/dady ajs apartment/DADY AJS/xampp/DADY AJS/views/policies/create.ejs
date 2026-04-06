@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Policy - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <%- include('../partials/sidebar') %>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <h1 class="mb-4"><i class="bi bi-file-text"></i> Create New Policy</h1>
+                
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i> <strong>Warning:</strong> Creating a new policy will deactivate the current policy and require ALL tenants to re-accept the new policy.
+                </div>
+                
+                <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <% } %>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST" action="/policies/create">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Policy Title *</label>
+                                <input type="text" class="form-control" id="title" name="title" required placeholder="e.g., House Rules and Regulations 2026">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="version" class="form-label">Version *</label>
+                                <input type="text" class="form-control" id="version" name="version" required placeholder="e.g., 2.0">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Policy Content *</label>
+                                <textarea class="form-control" id="description" name="description" rows="15" required placeholder="Enter policy rules and regulations..."></textarea>
+                                <small class="text-muted">Tip: Use line breaks to separate different rules</small>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <a href="/policies" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Create Policy
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

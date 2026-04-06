@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Description - DADY AJS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1"><i class="bi bi-building"></i> DADY AJS Apartment Complex</h2>
+                <p class="text-muted mb-0">📍 Location: Westland MKOGH Lane 19 Street</p>
+            </div>
+            <div>
+                <a href="/register" class="btn btn-primary">Register</a>
+                <a href="/login" class="btn btn-outline-secondary">Login</a>
+            </div>
+        </div>
+
+        <div class="card mb-4 bg-light border-info">
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <h4 class="text-primary mb-0">16</h4>
+                        <p class="text-muted mb-0 small">Total Units</p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <h4 class="text-success mb-0"><i class="bi bi-lightning-charge"></i></h4>
+                        <p class="text-muted mb-0 small">Self Meter</p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <h4 class="text-info mb-0"><i class="bi bi-droplet"></i></h4>
+                        <p class="text-muted mb-0 small">24/7 Water Supply</p>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <h4 class="text-warning mb-0"><i class="bi bi-shield-check"></i></h4>
+                        <p class="text-muted mb-0 small">24/7 Security</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <strong><i class="bi bi-star"></i> Key Features & Amenities</strong>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li><i class="bi bi-lightning-charge text-success"></i> <strong>Self Meter</strong> - Independent electricity meter per unit</li>
+                            <li><i class="bi bi-droplet text-info"></i> <strong>24/7 Water Supply</strong> - Continuous water availability</li>
+                            <li><i class="bi bi-shield-check text-warning"></i> <strong>24/7 Security</strong> - Round-the-clock security personnel</li>
+                            <li><i class="bi bi-wind"></i> Air Conditioning (AC)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li><i class="bi bi-fan"></i> Fan</li>
+                            <li><i class="bi bi-door-closed"></i> Wardrobe</li>
+                            <li><i class="bi bi-fire"></i> Private Kitchen</li>
+                            <li><i class="bi bi-water"></i> Private Washroom</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li><i class="bi bi-car-front"></i> Parking Availability</li>
+                            <li><i class="bi bi-houses"></i> Compound Cleaning Services</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li><i class="bi bi-person-check"></i> Caretaker Support</li>
+                            <li><i class="bi bi-tools"></i> Maintenance Support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <strong>Room Types</strong>
+            </div>
+            <div class="card-body">
+                <% if (roomTypes.length > 0) { %>
+                    <% roomTypes.forEach(type => { %>
+                        <span class="badge bg-secondary me-2 mb-2"><%= type %></span>
+                    <% }) %>
+                <% } else { %>
+                    <span class="badge bg-secondary me-2 mb-2">2 Bedroom</span>
+                    <span class="badge bg-secondary me-2 mb-2">Chamber and Hall</span>
+                    <span class="badge bg-secondary me-2 mb-2">Single Room</span>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-light">
+                <strong>Available Apartment Units</strong>
+            </div>
+            <div class="card-body">
+                <% if (apartments.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Apartment</th>
+                                <th>Type</th>
+                                <th>Rooms</th>
+                                <th>Status</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% apartments.forEach(apartment => { %>
+                            <tr>
+                                <td><strong><%= apartment.ApartmentNumber %></strong></td>
+                                <td><%= apartment.ApartmentType %></td>
+                                <td><%= apartment.Bedrooms %> Bed / <%= apartment.Bathrooms %> Bath</td>
+                                <td>
+                                    <span class="badge bg-<%= apartment.Status === 'Vacant' ? 'success' : 'secondary' %>"><%= apartment.Status %></span>
+                                </td>
+                                <td><%= apartment.Description || 'No extra description provided' %></td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                <p class="text-muted mb-0">No apartment records found yet.</p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4 mb-0">
+            Process: Register Account -> View Apartment Description -> View Terms and Conditions -> Accept Terms
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
